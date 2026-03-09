@@ -1,0 +1,40 @@
+ {
+    "data1":{
+     
+        "username" : "maddy@123",
+        "password" : "iampsychedelic"
+
+},
+
+"data2" :[
+    {
+        "id": 1,
+        "validUser" : "pavenoll",
+        "validpass" : " test@123",
+
+        "invalidUser": "tester",
+        "invalidpass" :"iampsy"
+
+
+    },
+    {
+        "id":2,
+        "BlankUser":"",
+        "Blankpass":"",
+
+        "validUser" :"pavenoll",
+        "invalidpass":"iampsy"
+
+
+    }
+
+
+
+
+
+
+]
+
+
+
+ }

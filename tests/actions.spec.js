@@ -1,29 +1,29 @@
-//  import{test , expect} from "@playwright/test"
+ import{test , expect} from "@playwright/test"
 //    test (" Handling radio & checkboxes " , async function ({page}){
       
-//       //BROWSER LAUNCH
-//       await page.goto('https://testautomationpractice.blogspot.com/')
-//       await page.waitForTimeout(2000)
+      //BROWSER LAUNCH
+      // await page.goto('https://testautomationpractice.blogspot.com/')
+      // await page.waitForTimeout(2000)
 
       // SCROLL       APPRAOCH 1
       // await page.locator('[for="days"]').scrollIntoViewIfNeeded()
-      // await page.waitForTimeout(2000)    
+    //   // await page.waitForTimeout(2000)    ext()='Female']")).toBeChecked()
+    //  await page.waitForTimeout(1000) 
     
     
 
     // // SCROLL   APPRAOCH 2
-    //   await page.$eval(()=>{
-    //     window.scroll(0,500)
-    //   })
+    //   // await page.$eval(()=>{
+    //   //   window.scroll(0,500)
+    //   // })
 
     // // RADIO BUTTON   ( APPRAOCH 1)
     //  await page.locator("//label[text()='Female']").click()
-    // //  await expect(page.locator("//label[text()='Female']")).toBeChecked()
-    //  await page.waitForTimeout(1000) 
+    //  await expect(page.locator("//label[text()='Female']").toBechecked()
 
-    //  2 
+    //   APPRAOCH 2 
     //  await page.locator('[id="male"]').check()
-    //  await expect(await page.locator('[id="male"]').isChecked()).not.toBefalsy()
+    // //  await expect(await page.locator('[id="male"]').isChecked()).not.toBefalsy()
     //  await page.waitForTimeout(1000) 
 
     // // SINGLE CHECK BOX
@@ -42,7 +42,7 @@
     //   await page.waitForTimeout(1000) 
     //  }
 
-    // //  DE - SELECT MULTIBLE CHECK BOX
+    // // //  DE - SELECT MULTIBLE CHECK BOX
     //   for(const element of multichecks){
     //   await element.uncheck()
     //   await expect(element).not.toBeChecked()
@@ -53,19 +53,41 @@
 
 
 
-
-
-
     //  SINGLE DROPDOWN
     
     test.only("Handling Single DropDown" , async ({page})=>{
 
       // BROWSER LAUNCH
       await page.goto('https://testautomationpractice.blogspot.com/')
-      
+      await page.waitForTimeout(1000) 
+
+      // scroll
+      await page.locator('[id="country"]').scrollIntoViewIfNeeded()
+      await page.waitForTimeout(1000) 
+
       // visible text
       await page.locator('[id="country"]').selectOption("india")
       await page.waitForTimeout(1000) 
+
+      // LABEL
+      await page.locator('[id="country"]').selectOption({label: 'United Kingdom'})
+      await page.waitForTimeout(1000) 
+    
+
+      // value
+      await page.locator('[id="country"]').selectOption({value:'france'})
+      await page.waitForTimeout(1000)
+
+      // INDEX
+      await page.locator('[id="country"]').selectOption({index:5})
+      await page.waitForTimeout(1000)
+
+      // assertions
+      await expect(page.locator('[id="country"] >option')).toHaveCount(10)   // APPRAOCH 1
+      
+      // await expect((await page.$$('[id="country"]>option')).length).toBe(10)  // APPRAOCH 2
+
+
      
     })
 
@@ -73,6 +95,7 @@
 
     
      
+
     
 
 
